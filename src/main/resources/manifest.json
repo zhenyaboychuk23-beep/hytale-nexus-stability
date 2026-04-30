@@ -1,21 +1,21 @@
 {
     "Group": "nexus",
     "Name": "Nexus",
-    "Version": "0.0.0",
-    "Description": "Description of your plugin",
+    "Version": "0.1.0",
+    "Description": "Nexus dungeon plugin with custom inventory, weapons, waves and level progression.",
     "Authors": [
         {
-            "Name": "Arnaud",
-            "Email": "your.email@example.com",
-            "Url": "https://your-website.com"
+            "Name": "Arnaud"
         }
     ],
-    "Website": "https://your-plugin-website.com",
+    "Website": "",
     "DisabledByDefault": false,
     "IncludesAssetPack": true,
-    "Dependencies": {},
+    "Dependencies": {
+        "Hytale:EntityModule": "*"
+    },
     "OptionalDependencies": {},
-    "ServerVersion": "*",
+    "ServerVersion": "2026.03.26-89796e57b",
     "Main": "fr.arnaud.nexus.core.Nexus",
     "Worlds": [
         "Nexus"

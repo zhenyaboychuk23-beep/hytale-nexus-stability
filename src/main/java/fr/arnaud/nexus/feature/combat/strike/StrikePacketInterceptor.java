@@ -7,21 +7,42 @@ import com.hypixel.hytale.protocol.Packet;
 import com.hypixel.hytale.protocol.packets.interaction.SyncInteractionChain;
 import com.hypixel.hytale.protocol.packets.interaction.SyncInteractionChains;
 import com.hypixel.hytale.server.core.io.adapter.PacketAdapters;
+import com.hypixel.hytale.server.core.io.adapter.PacketFilter;
+import com.hypixel.hytale.server.core.io.handlers.game.GamePacketHandler;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
+import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import fr.arnaud.nexus.feature.resource.PlayerStatsManager;
+import fr.arnaud.nexus.feature.ressource.PlayerStatsManager;
 import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
 
 /**
- * Intercepts Ability2 packets on the Netty thread.
+ * Intercepts Ability1 packets on the Netty thread.
+ * Validates stamina and opens the hit-collection window on the world thread.
+ * Never blocks the packet — always returns false.
  */
 public final class StrikePacketInterceptor {
 
     private final PlayerStatsManager statsManager;
+    private PacketFilter registeredFilter;
 
     public StrikePacketInterceptor(@NonNullDecl PlayerStatsManager statsManager) {
         this.statsManager = statsManager;
-        PacketAdapters.registerInbound(this::onPacket);
+    }
+
+    public void register() {
+        if (registeredFilter != null) return;
+        registeredFilter = (packetHandler, packet) -> {
+            if (!(packetHandler instanceof GamePacketHandler gameHandler)) return false;
+            PlayerRef playerRef = gameHandler.getPlayerRef();
+            return playerRef != null && onPacket(playerRef, packet);
+        };
+        PacketAdapters.registerInbound(registeredFilter);
+    }
+
+    public void unregister() {
+        if (registeredFilter == null) return;
+        PacketAdapters.deregisterInbound(registeredFilter);
+        registeredFilter = null;
     }
 
     private boolean onPacket(@NonNullDecl PlayerRef playerRef, @NonNullDecl Packet packet) {
@@ -44,7 +65,10 @@ public final class StrikePacketInterceptor {
         }
 
         Store<EntityStore> store = ref.getStore();
-        store.getExternalData().getWorld().execute(() -> {
+        World world = store.getExternalData().getWorld();
+        if (world == null) return;
+
+        world.execute(() -> {
             if (!ref.isValid()) return;
 
             StrikeComponent strike = store.getComponent(ref, StrikeComponent.getComponentType());

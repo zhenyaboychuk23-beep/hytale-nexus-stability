@@ -17,7 +17,6 @@ import fr.arnaud.nexus.component.RunSessionComponent;
 import fr.arnaud.nexus.core.Nexus;
 import fr.arnaud.nexus.level.LevelConfig;
 import fr.arnaud.nexus.level.LevelProgressComponent;
-import org.jetbrains.annotations.NotNull;
 
 public final class PlayerRespawnSystem extends RespawnSystems.OnRespawnSystem {
 
@@ -27,32 +26,47 @@ public final class PlayerRespawnSystem extends RespawnSystems.OnRespawnSystem {
     }
 
     @Override
-    public void onComponentAdded(@NotNull Ref<EntityStore> ref, @NotNull DeathComponent component, @NotNull Store<EntityStore> store, @NotNull CommandBuffer<EntityStore> commandBuffer) {
+    public void onComponentAdded(Ref<EntityStore> ref, DeathComponent component, Store<EntityStore> store, CommandBuffer<EntityStore> commandBuffer) {
+        if (!isNexusWorld(store)) return;
+
         RunSessionComponent session = store.getComponent(ref, RunSessionComponent.getComponentType());
-        if (session != null) {
-            session.incrementDeathCount();
-            session.setEssenceDustSnapshot(
-                Nexus.get().getPlayerStatsManager().getEssenceDust(ref, store)
-            );
-        }
+        if (session == null) return;
+
+        session.incrementDeathCount();
+        session.setEssenceDustSnapshot(
+            Nexus.get().getPlayerStatsManager().getEssenceDust(ref, store)
+        );
+
+        commandBuffer.putComponent(ref, RunSessionComponent.getComponentType(), session);
     }
 
     @Override
     public void onComponentRemoved(Ref<EntityStore> ref, DeathComponent component,
                                    Store<EntityStore> store, CommandBuffer<EntityStore> commandBuffer) {
+        if (!isNexusWorld(store)) return;
 
         commandBuffer.run(s -> {
+            if (!isNexusWorld(s)) return;
+
+            RunSessionComponent session = s.getComponent(ref, RunSessionComponent.getComponentType());
+            if (session == null) return;
+
             LevelProgressComponent progress = s.getComponent(ref, LevelProgressComponent.getComponentType());
-            System.out.println(progress == null);
             Vector3d respawnPos = resolveRespawnPosition(progress);
 
             s.addComponent(ref, Teleport.getComponentType(),
                 Teleport.createForPlayer(new Transform(respawnPos, new Vector3f(0f, CameraPacketBuilder.ISO_YAW_RAD, 0f))));
 
-            RunSessionComponent session = s.getComponent(ref, RunSessionComponent.getComponentType());
-            if (session == null) return;
-            Nexus.get().getPlayerStatsManager().addEssenceDust(ref, s, session.getEssenceDustSnapshot());
+            Nexus.get().getPlayerStatsManager().setEssenceDust(ref, s, session.getEssenceDustSnapshot());
         });
+    }
+
+
+    private boolean isNexusWorld(Store<EntityStore> store) {
+        if (store == null || store.getExternalData() == null || store.getExternalData().getWorld() == null) {
+            return false;
+        }
+        return store.getExternalData().getWorld().getName().toLowerCase().contains("nexus");
     }
 
     private Vector3d resolveRespawnPosition(LevelProgressComponent progress) {

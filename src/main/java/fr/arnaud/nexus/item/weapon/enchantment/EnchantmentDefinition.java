@@ -75,7 +75,10 @@ public final class EnchantmentDefinition {
         return stats;
     }
 
-    public EnchantmentStatDefinition getEnchantmentStatById(String statId) {
+    /**
+     * Convenience: find a stat definition by its id, or null.
+     */
+    public EnchantmentStatDefinition getStat(String statId) {
         for (EnchantmentStatDefinition s : stats) {
             if (s.getId().equals(statId)) return s;
         }

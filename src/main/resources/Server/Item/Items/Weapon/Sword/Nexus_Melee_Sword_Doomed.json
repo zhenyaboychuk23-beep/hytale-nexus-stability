@@ -8,7 +8,14 @@
     "Icon": "Icons/ItemsGenerated/Weapon_Sword_Doomed.png",
     "Quality": "Rare",
     "Interactions": {
-        "Ability2": {}
+        "Ability2": {
+            "Interactions": [
+                {
+                    "Type": "ChangeActiveSlot",
+                    "TargetSlot": 0
+                }
+            ]
+        }
     },
     "ItemLevel": 30,
     "MaxDurability": 75,

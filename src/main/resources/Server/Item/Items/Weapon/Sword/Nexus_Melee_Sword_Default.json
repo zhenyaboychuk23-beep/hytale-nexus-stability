@@ -13,7 +13,14 @@
         "Compatible": true
     },
     "Interactions": {
-        "Ability2": {}
+        "Ability2": {
+            "Interactions": [
+                {
+                    "Type": "ChangeActiveSlot",
+                    "TargetSlot": 0
+                }
+            ]
+        }
     },
     "InteractionVars": {
         "Swing_Left_Damage": {

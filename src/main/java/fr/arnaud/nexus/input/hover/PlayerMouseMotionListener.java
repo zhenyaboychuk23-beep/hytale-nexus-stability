@@ -13,13 +13,18 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import fr.arnaud.nexus.camera.PlayerCameraComponent;
+import fr.arnaud.nexus.core.Nexus;
 import fr.arnaud.nexus.feature.combat.HeadLockComponent;
 import fr.arnaud.nexus.input.VoxelTargetResolver;
 import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
 
 public final class PlayerMouseMotionListener {
 
+    private static final long HOVER_DEBOUNCE_NANOS = 50_000_000L;
+
     private final VoxelTargetResolver targetResolver;
+    private final java.util.concurrent.ConcurrentHashMap<Ref<EntityStore>, MotionSample> recentSamples =
+        new java.util.concurrent.ConcurrentHashMap<>();
 
     public PlayerMouseMotionListener(@NonNullDecl VoxelTargetResolver targetResolver) {
         this.targetResolver = targetResolver;
@@ -28,13 +33,17 @@ public final class PlayerMouseMotionListener {
     public void onMouseMotion(@NonNullDecl PlayerMouseMotionEvent event) {
         Player player = event.getPlayer();
         World world = player.getWorld();
-        if (world == null) return;
+        if (world == null || !isNexusWorld(world)) return;
 
         Entity targetEntity = event.getTargetEntity();
         Vector3i targetBlock = event.getTargetBlock();
+        Ref<EntityStore> ref = player.getReference();
+        if (ref == null || !ref.isValid()) return;
+
+        if (isDuplicateRecentSample(ref, targetEntity, targetBlock)) return;
 
         world.execute(() -> {
-            Ref<EntityStore> ref = player.getReference();
+
             if (ref == null || !ref.isValid()) return;
 
             Store<EntityStore> store = world.getEntityStore().getStore();
@@ -45,6 +54,39 @@ public final class PlayerMouseMotionListener {
 
             applyHoverUpdate(player, world, ref, store, targetEntity, targetBlock);
         });
+    }
+
+    private boolean isDuplicateRecentSample(Ref<EntityStore> ref, Entity targetEntity, Vector3i targetBlock) {
+        int entityId = targetEntity != null ? targetEntity.getNetworkId() : Integer.MIN_VALUE;
+        int x = targetBlock != null ? targetBlock.getX() : Integer.MIN_VALUE;
+        int y = targetBlock != null ? targetBlock.getY() : Integer.MIN_VALUE;
+        int z = targetBlock != null ? targetBlock.getZ() : Integer.MIN_VALUE;
+        long now = System.nanoTime();
+
+        MotionSample previous = recentSamples.get(ref);
+        if (previous != null
+            && previous.entityId() == entityId
+            && previous.x() == x
+            && previous.y() == y
+            && previous.z() == z
+            && now - previous.nanoTime() < HOVER_DEBOUNCE_NANOS) {
+            return true;
+        }
+
+        recentSamples.put(ref, new MotionSample(entityId, x, y, z, now));
+        return false;
+    }
+
+    private static boolean isNexusWorld(World world) {
+        World nexusWorld = Nexus.get().getNexusWorldLoadSystem().getNexusWorld();
+        return nexusWorld != null && nexusWorld == world;
+    }
+
+    public void cleanupPlayer(Ref<EntityStore> ref) {
+        recentSamples.remove(ref);
+    }
+
+    private record MotionSample(int entityId, int x, int y, int z, long nanoTime) {
     }
 
     private void applyHoverUpdate(

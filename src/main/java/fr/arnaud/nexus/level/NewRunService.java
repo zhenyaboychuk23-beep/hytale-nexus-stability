@@ -1,10 +1,8 @@
 package fr.arnaud.nexus.level;
 
-import com.hypixel.hytale.builtin.instances.InstancesPlugin;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.RemoveReason;
 import com.hypixel.hytale.component.Store;
-import com.hypixel.hytale.math.vector.Transform;
 import com.hypixel.hytale.math.vector.Vector3d;
 import com.hypixel.hytale.math.vector.Vector3f;
 import com.hypixel.hytale.server.core.asset.type.item.config.Item;
@@ -23,7 +21,7 @@ import fr.arnaud.nexus.ability.ActiveCoreComponent;
 import fr.arnaud.nexus.camera.CameraPacketBuilder;
 import fr.arnaud.nexus.component.RunSessionComponent;
 import fr.arnaud.nexus.core.Nexus;
-import fr.arnaud.nexus.feature.resource.PlayerStatsManager;
+import fr.arnaud.nexus.feature.ressource.PlayerStatsManager;
 import fr.arnaud.nexus.item.weapon.component.PlayerWeaponStateComponent;
 import fr.arnaud.nexus.item.weapon.component.WeaponInstanceComponent;
 import fr.arnaud.nexus.item.weapon.data.WeaponTag;
@@ -31,72 +29,46 @@ import fr.arnaud.nexus.spawner.SpawnerTagComponent;
 import org.bson.BsonDocument;
 
 import java.util.Map;
-import java.util.concurrent.CompletableFuture;
 
 public final class NewRunService {
 
     private static final String STARTING_LEVEL_ID = "level_1";
 
+    /**
+     * Resets all run state and teleports the player to the start of level 1.
+     * Must be called from within a world.execute() context.
+     */
     public void startNewRun(Ref<EntityStore> playerRef, Store<EntityStore> store, World world) {
-        Nexus.get().getNexusWorldLoadSystem()
-             .spawnLevelWorld(STARTING_LEVEL_ID, world)
-             .thenAccept(nextWorld -> {
-                 if (nextWorld == null) return;
+        boolean loaded = Nexus.get().getLevelManager().loadLevel(STARTING_LEVEL_ID);
+        if (!loaded) return;
 
-                 LevelConfig config = LevelConfigLoader.loadAndParseLevelConfig(STARTING_LEVEL_ID);
-                 if (config == null) return;
+        LevelConfig config = Nexus.get().getLevelManager().getCurrentConfig();
+        Nexus.get().getMobSpawnerManager().onLevelLoaded(world, config);
 
-                 LevelConfig.Position spawn = config.getSpawnPoint();
-                 Transform spawnTransform = new Transform(
-                     new Vector3d(spawn.getX(), spawn.getY(), spawn.getZ()),
-                     new Vector3f(0f, CameraPacketBuilder.ISO_YAW_RAD, 0f)
-                 );
-
-                 world.execute(() -> {
-                     if (!playerRef.isValid()) return;
-                     Store<EntityStore> s = world.getEntityStore().getStore();
-                     resetPlayerComponents(playerRef, s, config);
-                     Nexus.get().getNexusWorldLoadSystem().activateLevelWorld(nextWorld, STARTING_LEVEL_ID);
-
-                     if (nextWorld == world) {
-                         s.addComponent(playerRef,
-                             com.hypixel.hytale.server.core.modules.entity.teleport.Teleport.getComponentType(),
-                             com.hypixel.hytale.server.core.modules.entity.teleport.Teleport.createForPlayer(
-                                 new com.hypixel.hytale.math.vector.Vector3d(spawn.getX(), spawn.getY(), spawn.getZ()),
-                                 new com.hypixel.hytale.math.vector.Vector3f(0f, fr.arnaud.nexus.camera.CameraPacketBuilder.ISO_YAW_RAD, 0f)
-                             ));
-                     } else {
-                         InstancesPlugin.teleportPlayerToLoadingInstance(
-                             playerRef, s,
-                             CompletableFuture.completedFuture(nextWorld),
-                             spawnTransform
-                         );
-                     }
-
-                     world.execute(() -> {
-                         s.forEachChunk(
-                             SpawnerTagComponent.getComponentType(),
-                             (chunk, cmd) -> {
-                                 for (int i = 0; i < chunk.size(); i++) {
-                                     Ref<EntityStore> ref = chunk.getReferenceTo(i);
-                                     if (ref.isValid()) cmd.removeEntity(ref, RemoveReason.REMOVE);
-                                 }
-                             }
-                         );
-                     });
-                 });
-             });
+        world.execute(() -> {
+            Store<EntityStore> s = world.getEntityStore().getStore();
+            s.forEachChunk(
+                SpawnerTagComponent.getComponentType(),
+                (chunk, cmd) -> {
+                    for (int i = 0; i < chunk.size(); i++) {
+                        Ref<EntityStore> ref = chunk.getReferenceTo(i);
+                        if (ref.isValid()) cmd.removeEntity(ref, RemoveReason.REMOVE);
+                    }
+                }
+            );
+            resetPlayerComponents(playerRef, s, config);
+        });
     }
 
     private void resetPlayerComponents(Ref<EntityStore> playerRef,
                                        Store<EntityStore> store,
                                        LevelConfig config) {
         resetSession(playerRef, store);
-        resetWeapons(playerRef, store);
         resetInventory(playerRef, store);
         resetCores(playerRef, store);
         resetEssence(playerRef, store);
         resetStats(playerRef, store);
+        resetWeapons(playerRef, store);
         teleportToSpawn(playerRef, store, config);
     }
 
@@ -112,7 +84,6 @@ public final class NewRunService {
             playerRef, LevelProgressComponent.getComponentType());
         if (progress != null) {
             progress.triggeredSpawners.clear();
-            progress.completedSpawners.clear();
             progress.checkpointX = Float.NaN;
             progress.checkpointY = Float.NaN;
             progress.checkpointZ = Float.NaN;
@@ -128,7 +99,10 @@ public final class NewRunService {
         }
 
         BsonDocument meleeDoc = generateDefaultWeapon("Nexus_Melee_Sword_Default");
+        if (meleeDoc == null) return;
+
         BsonDocument rangedDoc = generateDefaultWeapon("Nexus_Ranged_Staff_Default");
+        if (rangedDoc == null) rangedDoc = meleeDoc.clone();
 
         PlayerWeaponStateComponent state = new PlayerWeaponStateComponent();
         state.meleeDocument = meleeDoc;
@@ -156,6 +130,7 @@ public final class NewRunService {
 
     private BsonDocument generateDefaultWeapon(String archetypeId) {
         Item item = Item.getAssetMap().getAsset(archetypeId);
+        if (item == null) return null;
         return Nexus.get().getWeaponGenerator().generateWeapon(item);
     }
 
@@ -204,6 +179,7 @@ public final class NewRunService {
         resetStatToBase(stats, psm.getHealthIndex());
         resetStatToBase(stats, psm.getStaminaIndex());
         resetMovementSpeed(playerRef, store);
+        psm.resetMovementSpeedBonuses(playerRef, store);
     }
 
     private void resetStatToBase(EntityStatMap stats, int index) {

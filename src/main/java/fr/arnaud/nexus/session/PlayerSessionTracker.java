@@ -6,6 +6,8 @@ import com.hypixel.hytale.component.system.RefSystem;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import fr.arnaud.nexus.component.RunSessionComponent;
+import fr.arnaud.nexus.core.Nexus;
+import fr.arnaud.nexus.item.weapon.enchantment.impl.EnchantSwiftnessOnKill;
 import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
 
 public final class PlayerSessionTracker extends RefSystem<EntityStore> {
@@ -36,8 +38,19 @@ public final class PlayerSessionTracker extends RefSystem<EntityStore> {
                                @NonNullDecl Store<EntityStore> store,
                                @NonNullDecl CommandBuffer<EntityStore> cmd) {
         RunSessionComponent session = store.getComponent(ref, RunSessionComponent.getComponentType());
-        if (session == null) return;
+        if (session != null) {
+            session.pauseSession();
+        }
 
-        session.pauseSession();
+        Nexus nexus = Nexus.get();
+        if (nexus == null) return;
+
+        nexus.getNexusHudSystem().removePlayer(ref);
+        nexus.getWaveBarSystem().removePlayer(ref);
+        nexus.getTutorialManager().removePlayer(ref);
+        nexus.getInventoryPacketInterceptor().cleanupPlayer(ref);
+        nexus.getPlayerMouseMotionListener().cleanupPlayer(ref);
+        EnchantSwiftnessOnKill.INSTANCE.cleanupPlayer(ref, store);
+        nexus.getPlayerStatsManager().cleanupPlayer(ref);
     }
 }

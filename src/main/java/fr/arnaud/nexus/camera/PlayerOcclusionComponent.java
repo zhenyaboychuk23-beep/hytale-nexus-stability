@@ -10,20 +10,68 @@ import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
 
 import javax.annotation.Nullable;
 
+/**
+ * Ephemeral per-player component tracking blocks currently replaced with Air
+ * by the {@code CameraOcclusionSystem}.
+ *
+ * <p>Stores both:
+ * <ul>
+ *   <li>A {@code Long2IntOpenHashMap} of packed position → original block ID
+ *       for restoration.</li>
+ *   <li>Parallel maps for original rotation index and filler so oriented
+ *       blocks (stairs, logs, etc.) are restored in their correct state.</li>
+ *   <li>A {@code LongOpenHashSet} of positions that sit inside the
+ *       barrier-protection cylinder; these are replaced with Barrier blocks
+ *       rather than Air so mobs cannot escape through the occlusion hole.</li>
+ *   <li>A {@code LongOpenHashSet} packed with {@link BlockUtil#pack} for
+ *       direct use with {@code TargetUtil.getTargetBlockAvoidLocations}.</li>
+ * </ul>
+ */
 public final class PlayerOcclusionComponent implements Component<EntityStore> {
 
     @Nullable
     private static ComponentType<EntityStore, PlayerOcclusionComponent> componentType;
 
+    @NonNullDecl
+    public static ComponentType<EntityStore, PlayerOcclusionComponent> getComponentType() {
+        if (componentType == null) throw new IllegalStateException("OcclusionComponent not yet registered.");
+        return componentType;
+    }
+
+    public static void setComponentType(@Nullable ComponentType<EntityStore, PlayerOcclusionComponent> type) {
+        componentType = type;
+    }
 
     private static final int Y_OFFSET = 512;
     private static final int XZ_OFFSET = 2097152;
     private boolean destroyed = false;
 
+    /**
+     * Maps our packed position → original block ID for restoration.
+     */
     private final Long2IntOpenHashMap replacedBlocks = new Long2IntOpenHashMap();
+
+    /**
+     * Maps our packed position → original rotation index for restoration.
+     */
     private final Long2IntOpenHashMap replacedRotations = new Long2IntOpenHashMap();
+
+    /**
+     * Maps our packed position → original filler value for restoration.
+     */
     private final Long2IntOpenHashMap replacedFillers = new Long2IntOpenHashMap();
+
+    /**
+     * Positions that were replaced with a Barrier block rather than Air.
+     * These form the containment column that prevents mobs from escaping
+     * through the occlusion hole around the player's feet.
+     */
     private final LongOpenHashSet barrierColumnPositions = new LongOpenHashSet();
+
+    /**
+     * The same positions packed with {@link BlockUtil#pack(int, int, int)} so
+     * {@code TargetUtil.getTargetBlockAvoidLocations} can skip them directly.
+     */
     private final LongOpenHashSet blockUtilPackedPositions = new LongOpenHashSet();
 
     public PlayerOcclusionComponent() {
@@ -81,24 +129,26 @@ public final class PlayerOcclusionComponent implements Component<EntityStore> {
         return this.destroyed;
     }
 
-
-    @NonNullDecl
-    public LongOpenHashSet getBlockUtilPackedPositions() {
-        return blockUtilPackedPositions;
-    }
-
-    public LongOpenHashSet getBarrierColumnPositions() {
-        return barrierColumnPositions;
-    }
-
     @NonNullDecl
     public Long2IntOpenHashMap getReplacedBlocks() {
         return replacedBlocks;
     }
 
+    /**
+     * Returns positions as packed longs using our own scheme (for iteration).
+     */
     @NonNullDecl
     public LongOpenHashSet getReplacedPositions() {
         return new LongOpenHashSet(replacedBlocks.keySet());
+    }
+
+    /**
+     * Returns positions packed with {@link BlockUtil#pack} — ready to pass
+     * directly to {@code TargetUtil.getTargetBlockAvoidLocations}.
+     */
+    @NonNullDecl
+    public LongOpenHashSet getBlockUtilPackedPositions() {
+        return blockUtilPackedPositions;
     }
 
     public static long pack(int x, int y, int z) {
@@ -115,14 +165,8 @@ public final class PlayerOcclusionComponent implements Component<EntityStore> {
         return new int[]{x, y, z};
     }
 
-    @NonNullDecl
-    public static ComponentType<EntityStore, PlayerOcclusionComponent> getComponentType() {
-        if (componentType == null) throw new IllegalStateException("OcclusionComponent not yet registered.");
-        return componentType;
-    }
-
-    public static void setComponentType(@Nullable ComponentType<EntityStore, PlayerOcclusionComponent> type) {
-        componentType = type;
+    public LongOpenHashSet getBarrierColumnPositions() {
+        return barrierColumnPositions;
     }
 
     @NonNullDecl

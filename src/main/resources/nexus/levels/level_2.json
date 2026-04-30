@@ -2,9 +2,8 @@
     "id": "level_2",
     "name": "The Weird Mesa",
     "difficulty": 1.0,
-    "instanceTemplate": "Nexus_Level_2",
     "spawnPoint": {
-        "x": 0.5,
+        "x": 1000.5,
         "y": 80.0,
         "z": 0.5
     },
@@ -15,9 +14,9 @@
     },
     "spawners": [
         {
-            "_comment": "S1 - Opener, Outlander_Unsworn + Wolf_Black",
+            "_comment": "S1 — Opener, Outlander_Unsworn + Wolf_Black",
             "position": {
-                "x": 26.0,
+                "x": 1026.0,
                 "y": 79.0,
                 "z": -8.0
             },
@@ -39,7 +38,7 @@
             ],
             "mobs": [
                 {
-                    "mobId": "Trork_Warrior",
+                    "mobId": "Outlander_Marauder",
                     "minCount": 3,
                     "maxCount": 4,
                     "spawnRate": 1.0,
@@ -61,27 +60,27 @@
                 "items": [
                     {
                         "itemId": "Potion_Health_Greater",
-                        "chance": 0.8
+                        "chance": 0.80
                     },
                     {
                         "itemId": "Bandage_Crude",
-                        "chance": 0.7
+                        "chance": 0.70
                     },
                     {
                         "itemId": "Food_Pie_Meat",
-                        "chance": 0.7
+                        "chance": 0.70
                     },
                     {
                         "itemId": "Potion_Stamina",
-                        "chance": 0.6
+                        "chance": 0.60
                     }
                 ]
             }
         },
         {
-            "_comment": "S2 - Outlander_Cultist + Outlander_Berserker",
+            "_comment": "S2 — Outlander_Cultist + Outlander_Berserker",
             "position": {
-                "x": 87.0,
+                "x": 1087.0,
                 "y": 80.0,
                 "z": -51.0
             },
@@ -102,7 +101,7 @@
             ],
             "mobs": [
                 {
-                    "mobId": "Trork_Shaman",
+                    "mobId": "Outlander_Cultist",
                     "minCount": 3,
                     "maxCount": 5,
                     "spawnRate": 1.0,
@@ -111,7 +110,7 @@
                     "maxEssence": 28
                 },
                 {
-                    "mobId": "Trork_Brawler",
+                    "mobId": "Outlander_Berserker",
                     "minCount": 2,
                     "maxCount": 3,
                     "spawnRate": 1.2,
@@ -124,19 +123,19 @@
                 "items": [
                     {
                         "itemId": "Potion_Health_Greater",
-                        "chance": 0.8
+                        "chance": 0.80
                     },
                     {
                         "itemId": "Bandage_Crude",
-                        "chance": 0.7
+                        "chance": 0.70
                     },
                     {
                         "itemId": "Food_Pie_Meat",
-                        "chance": 0.7
+                        "chance": 0.70
                     },
                     {
                         "itemId": "Potion_Stamina",
-                        "chance": 0.6
+                        "chance": 0.60
                     },
                     {
                         "itemId": "Food_Salad_Caesar",
@@ -146,9 +145,9 @@
             }
         },
         {
-            "_comment": "S3 - Trork_Hunter pack + Wraith (1), large radius",
+            "_comment": "S3 — Outlander_Hunter pack + Wraith intro",
             "position": {
-                "x": 170.0,
+                "x": 1170.0,
                 "y": 80.0,
                 "z": -46.0
             },
@@ -170,7 +169,7 @@
             ],
             "mobs": [
                 {
-                    "mobId": "Trork_Hunter",
+                    "mobId": "Outlander_Hunter",
                     "minCount": 4,
                     "maxCount": 6,
                     "spawnRate": 0.8,
@@ -181,7 +180,7 @@
                 {
                     "mobId": "Wraith",
                     "minCount": 1,
-                    "maxCount": 1,
+                    "maxCount": 2,
                     "spawnRate": 2.0,
                     "wave": 2,
                     "minEssence": 28,
@@ -192,19 +191,19 @@
                 "items": [
                     {
                         "itemId": "Potion_Health_Greater",
-                        "chance": 0.8
+                        "chance": 0.80
                     },
                     {
                         "itemId": "Bandage_Crude",
-                        "chance": 0.7
+                        "chance": 0.70
                     },
                     {
                         "itemId": "Food_Pie_Apple",
-                        "chance": 0.7
+                        "chance": 0.70
                     },
                     {
                         "itemId": "Potion_Stamina_Greater",
-                        "chance": 0.6
+                        "chance": 0.60
                     },
                     {
                         "itemId": "Potion_Signature_Small",
@@ -214,9 +213,9 @@
             }
         },
         {
-            "_comment": "S4 - Outlander_Marauder + Hound_Bleached pack",
+            "_comment": "S4 — Outlander_Marauder + Hound_Bleached pack",
             "position": {
-                "x": 196.0,
+                "x": 1196.0,
                 "y": 80.0,
                 "z": -18.0
             },
@@ -237,7 +236,7 @@
             ],
             "mobs": [
                 {
-                    "mobId": "Hyena",
+                    "mobId": "Hound_Bleached",
                     "minCount": 4,
                     "maxCount": 6,
                     "spawnRate": 0.7,
@@ -246,7 +245,7 @@
                     "maxEssence": 24
                 },
                 {
-                    "mobId": "Trork_Warrior",
+                    "mobId": "Outlander_Marauder",
                     "minCount": 2,
                     "maxCount": 3,
                     "spawnRate": 1.0,
@@ -259,35 +258,35 @@
                 "items": [
                     {
                         "itemId": "Potion_Health_Greater",
-                        "chance": 0.8
+                        "chance": 0.80
                     },
                     {
                         "itemId": "Bandage_Crude",
-                        "chance": 0.7
+                        "chance": 0.70
                     },
                     {
                         "itemId": "Food_Pie_Meat",
-                        "chance": 0.7
+                        "chance": 0.70
                     },
                     {
                         "itemId": "Potion_Stamina_Greater",
-                        "chance": 0.6
+                        "chance": 0.60
                     },
                     {
                         "itemId": "Food_Salad_Caesar",
                         "chance": 0.55
                     },
                     {
-                        "itemId": "Nexus_Melee_Daggers_Ancient",
+                        "itemId": "Nexus_Melee_Axe_Iron",
                         "chance": 0.5
                     }
                 ]
             }
         },
         {
-            "_comment": "S5 - Outlander_Stalker + Outlander_Sorcerer",
+            "_comment": "S5 — Outlander_Stalker + Outlander_Sorcerer",
             "position": {
-                "x": 246.0,
+                "x": 1246.0,
                 "y": 80.0,
                 "z": -2.0
             },
@@ -308,7 +307,7 @@
             ],
             "mobs": [
                 {
-                    "mobId": "Trork_Sentry",
+                    "mobId": "Outlander_Stalker",
                     "minCount": 3,
                     "maxCount": 5,
                     "spawnRate": 1.2,
@@ -317,7 +316,7 @@
                     "maxEssence": 44
                 },
                 {
-                    "mobId": "Trork_Shaman",
+                    "mobId": "Outlander_Sorcerer",
                     "minCount": 2,
                     "maxCount": 3,
                     "spawnRate": 1.5,
@@ -334,11 +333,11 @@
                     },
                     {
                         "itemId": "Bandage_Crude",
-                        "chance": 0.7
+                        "chance": 0.70
                     },
                     {
                         "itemId": "Food_Pie_Meat",
-                        "chance": 0.7
+                        "chance": 0.70
                     },
                     {
                         "itemId": "Potion_Stamina_Greater",
@@ -346,15 +345,15 @@
                     },
                     {
                         "itemId": "Potion_Signature_Small",
-                        "chance": 0.5
+                        "chance": 0.50
                     }
                 ]
             }
         },
         {
-            "_comment": "S6 - Outlander_Brute + Shadow_Knight intro",
+            "_comment": "S6 — Outlander_Brute + Shadow_Knight intro",
             "position": {
-                "x": 256.0,
+                "x": 1256.0,
                 "y": 80.0,
                 "z": -64.0
             },
@@ -376,7 +375,7 @@
             ],
             "mobs": [
                 {
-                    "mobId": "Trork_Mauler",
+                    "mobId": "Outlander_Brute",
                     "minCount": 3,
                     "maxCount": 5,
                     "spawnRate": 1.1,
@@ -398,11 +397,11 @@
                 "items": [
                     {
                         "itemId": "Potion_Health_Large",
-                        "chance": 0.8
+                        "chance": 0.80
                     },
                     {
                         "itemId": "Bandage_Crude",
-                        "chance": 0.7
+                        "chance": 0.70
                     },
                     {
                         "itemId": "Food_Pie_Meat",
@@ -414,19 +413,19 @@
                     },
                     {
                         "itemId": "Potion_Signature",
-                        "chance": 0.5
+                        "chance": 0.50
                     },
                     {
                         "itemId": "Nexus_Melee_Scythe_Void",
-                        "chance": 0.05
+                        "chance": 0.50
                     }
                 ]
             }
         },
         {
-            "_comment": "S7 - Outlander_Priest + Outlander_Berserker, large radius",
+            "_comment": "S7 — Outlander_Priest + Outlander_Berserker, large radius",
             "position": {
-                "x": 308.0,
+                "x": 1308.0,
                 "y": 79.0,
                 "z": -94.0
             },
@@ -452,7 +451,7 @@
             ],
             "mobs": [
                 {
-                    "mobId": "Trork_Brawler",
+                    "mobId": "Outlander_Berserker",
                     "minCount": 4,
                     "maxCount": 6,
                     "spawnRate": 1.0,
@@ -461,7 +460,7 @@
                     "maxEssence": 38
                 },
                 {
-                    "mobId": "Trork_Sentry",
+                    "mobId": "Outlander_Stalker",
                     "minCount": 3,
                     "maxCount": 5,
                     "spawnRate": 1.2,
@@ -470,7 +469,7 @@
                     "maxEssence": 44
                 },
                 {
-                    "mobId": "Trork_Chieftain",
+                    "mobId": "Outlander_Priest",
                     "minCount": 1,
                     "maxCount": 2,
                     "spawnRate": 2.0,
@@ -483,11 +482,11 @@
                 "items": [
                     {
                         "itemId": "Potion_Health_Large",
-                        "chance": 0.8
+                        "chance": 0.80
                     },
                     {
                         "itemId": "Bandage_Crude",
-                        "chance": 0.7
+                        "chance": 0.70
                     },
                     {
                         "itemId": "Food_Pie_Meat",
@@ -495,7 +494,7 @@
                     },
                     {
                         "itemId": "Potion_Stamina_Greater",
-                        "chance": 0.7
+                        "chance": 0.70
                     },
                     {
                         "itemId": "Potion_Signature",
@@ -505,9 +504,9 @@
             }
         },
         {
-            "_comment": "S8 - Shadow_Knight + Wraith + Hound_Bleached, large radius",
+            "_comment": "S8 — Shadow_Knight + Wraith + Hound_Bleached, large radius",
             "position": {
-                "x": 385.0,
+                "x": 1385.0,
                 "y": 80.0,
                 "z": -120.0
             },
@@ -528,7 +527,7 @@
             ],
             "mobs": [
                 {
-                    "mobId": "Hyena",
+                    "mobId": "Hound_Bleached",
                     "minCount": 4,
                     "maxCount": 6,
                     "spawnRate": 0.7,
@@ -550,11 +549,11 @@
                 "items": [
                     {
                         "itemId": "Potion_Health_Large",
-                        "chance": 0.8
+                        "chance": 0.80
                     },
                     {
                         "itemId": "Bandage_Crude",
-                        "chance": 0.7
+                        "chance": 0.70
                     },
                     {
                         "itemId": "Food_Pie_Meat",
@@ -562,19 +561,19 @@
                     },
                     {
                         "itemId": "Potion_Stamina_Greater",
-                        "chance": 0.7
+                        "chance": 0.70
                     },
                     {
                         "itemId": "Potion_Signature",
-                        "chance": 0.6
+                        "chance": 0.60
                     }
                 ]
             }
         },
         {
-            "_comment": "S9 - Trork_Mauler + Trork_Shaman + Wraith (1), large radius",
+            "_comment": "S9 — Outlander_Brute + Outlander_Sorcerer + Wraith, large radius",
             "position": {
-                "x": 413.0,
+                "x": 1413.0,
                 "y": 83.0,
                 "z": -69.0
             },
@@ -601,7 +600,7 @@
             ],
             "mobs": [
                 {
-                    "mobId": "Trork_Mauler",
+                    "mobId": "Outlander_Brute",
                     "minCount": 3,
                     "maxCount": 5,
                     "spawnRate": 1.1,
@@ -610,7 +609,7 @@
                     "maxEssence": 50
                 },
                 {
-                    "mobId": "Trork_Shaman",
+                    "mobId": "Outlander_Sorcerer",
                     "minCount": 3,
                     "maxCount": 4,
                     "spawnRate": 1.5,
@@ -620,8 +619,8 @@
                 },
                 {
                     "mobId": "Wraith",
-                    "minCount": 1,
-                    "maxCount": 1,
+                    "minCount": 2,
+                    "maxCount": 3,
                     "spawnRate": 2.0,
                     "wave": 3,
                     "minEssence": 32,
@@ -636,7 +635,7 @@
                     },
                     {
                         "itemId": "Bandage_Crude",
-                        "chance": 0.7
+                        "chance": 0.70
                     },
                     {
                         "itemId": "Potion_Stamina_Greater",
@@ -648,15 +647,15 @@
                     },
                     {
                         "itemId": "Potion_Signature",
-                        "chance": 0.6
+                        "chance": 0.60
                     }
                 ]
             }
         },
         {
-            "_comment": "S10 - Sand intro + Trork_Guard reinforcement",
+            "_comment": "S10 — Sand. Zombie_Sand + Skeleton_Sand_Scout intro, large radius",
             "position": {
-                "x": 579.0,
+                "x": 1579.0,
                 "y": 70.0,
                 "z": -69.0
             },
@@ -678,12 +677,6 @@
                     "wave": 3,
                     "type": "time",
                     "value": 10
-                },
-                {
-                    "wave": 4,
-                    "type": "kill",
-                    "value": 0.75,
-                    "timeout": 0.0
                 }
             ],
             "mobs": [
@@ -713,15 +706,6 @@
                     "wave": 3,
                     "minEssence": 24,
                     "maxEssence": 42
-                },
-                {
-                    "mobId": "Trork_Guard",
-                    "minCount": 2,
-                    "maxCount": 3,
-                    "spawnRate": 1.4,
-                    "wave": 4,
-                    "minEssence": 28,
-                    "maxEssence": 48
                 }
             ],
             "lootChest": {
@@ -732,11 +716,11 @@
                     },
                     {
                         "itemId": "Bandage_Crude",
-                        "chance": 0.7
+                        "chance": 0.70
                     },
                     {
                         "itemId": "Potion_Stamina_Greater",
-                        "chance": 0.7
+                        "chance": 0.70
                     },
                     {
                         "itemId": "Food_Pie_Meat",
@@ -744,15 +728,15 @@
                     },
                     {
                         "itemId": "Potion_Signature",
-                        "chance": 0.6
+                        "chance": 0.60
                     }
                 ]
             }
         },
         {
-            "_comment": "S11 - Skeleton_Sand_Archer + Ranger + Ghoul finisher",
+            "_comment": "S11 — Dungeon_Skeleton_Sand_Archer + Skeleton_Sand_Ranger, large radius",
             "position": {
-                "x": 619.0,
+                "x": 1619.0,
                 "y": 70.0,
                 "z": -82.0
             },
@@ -769,12 +753,6 @@
                     "wave": 2,
                     "type": "time",
                     "value": 10
-                },
-                {
-                    "wave": 3,
-                    "type": "kill",
-                    "value": 0.75,
-                    "timeout": 0.0
                 }
             ],
             "mobs": [
@@ -795,15 +773,6 @@
                     "wave": 2,
                     "minEssence": 26,
                     "maxEssence": 44
-                },
-                {
-                    "mobId": "Ghoul",
-                    "minCount": 1,
-                    "maxCount": 2,
-                    "spawnRate": 2.0,
-                    "wave": 3,
-                    "minEssence": 38,
-                    "maxEssence": 64
                 }
             ],
             "lootChest": {
@@ -814,11 +783,11 @@
                     },
                     {
                         "itemId": "Bandage_Crude",
-                        "chance": 0.7
+                        "chance": 0.70
                     },
                     {
                         "itemId": "Potion_Stamina_Greater",
-                        "chance": 0.7
+                        "chance": 0.70
                     },
                     {
                         "itemId": "Food_Pie_Meat",
@@ -826,15 +795,15 @@
                     },
                     {
                         "itemId": "Potion_Signature",
-                        "chance": 0.6
+                        "chance": 0.60
                     }
                 ]
             }
         },
         {
-            "_comment": "S12 - Huge arena. Sand Golem + Thunder Golem gauntlet, loot Nexus_Melee_Daggers_Mithril 100 percent chance",
+            "_comment": "S12 — Huge arena. Golem_Crystal_Sand boss gauntlet, loot Nexus_Melee_Daggers_Mithril 100 percent chance",
             "position": {
-                "x": 674.0,
+                "x": 1674.0,
                 "y": 70.0,
                 "z": -80.0
             },
@@ -901,33 +870,6 @@
                     "wave": 4,
                     "minEssence": 60,
                     "maxEssence": 100
-                },
-                {
-                    "mobId": "Trork_Chieftain",
-                    "minCount": 1,
-                    "maxCount": 2,
-                    "spawnRate": 2.0,
-                    "wave": 2,
-                    "minEssence": 40,
-                    "maxEssence": 68
-                },
-                {
-                    "mobId": "Golem_Crystal_Thunder",
-                    "minCount": 1,
-                    "maxCount": 1,
-                    "spawnRate": 3.0,
-                    "wave": 4,
-                    "minEssence": 65,
-                    "maxEssence": 110
-                },
-                {
-                    "mobId": "Skeleton_Sand",
-                    "minCount": 5,
-                    "maxCount": 6,
-                    "spawnRate": 0.8,
-                    "wave": 4,
-                    "minEssence": 20,
-                    "maxEssence": 34
                 }
             ],
             "lootChest": {
@@ -938,7 +880,7 @@
                     },
                     {
                         "itemId": "Bandage_Crude",
-                        "chance": 0.8
+                        "chance": 0.80
                     },
                     {
                         "itemId": "Potion_Stamina_Greater",
@@ -946,7 +888,7 @@
                     },
                     {
                         "itemId": "Food_Pie_Meat",
-                        "chance": 0.8
+                        "chance": 0.80
                     },
                     {
                         "itemId": "Potion_Signature_Greater",
@@ -960,9 +902,9 @@
             }
         },
         {
-            "_comment": "S13 - Skeleton_Sand_Guard + Zombie_Sand + Ghoul",
+            "_comment": "S13 — Skeleton_Sand_Guard + Zombie_Sand wave",
             "position": {
-                "x": 692.0,
+                "x": 1692.0,
                 "y": 70.0,
                 "z": -44.0
             },
@@ -976,12 +918,6 @@
                 },
                 {
                     "wave": 2,
-                    "type": "kill",
-                    "value": 0.75,
-                    "timeout": 0.0
-                },
-                {
-                    "wave": 3,
                     "type": "kill",
                     "value": 0.75,
                     "timeout": 0.0
@@ -1005,15 +941,6 @@
                     "wave": 2,
                     "minEssence": 30,
                     "maxEssence": 52
-                },
-                {
-                    "mobId": "Ghoul",
-                    "minCount": 1,
-                    "maxCount": 2,
-                    "spawnRate": 2.0,
-                    "wave": 3,
-                    "minEssence": 36,
-                    "maxEssence": 60
                 }
             ],
             "lootChest": {
@@ -1024,27 +951,27 @@
                     },
                     {
                         "itemId": "Bandage_Crude",
-                        "chance": 0.7
+                        "chance": 0.70
                     },
                     {
                         "itemId": "Potion_Stamina_Greater",
-                        "chance": 0.7
+                        "chance": 0.70
                     },
                     {
                         "itemId": "Food_Pie_Meat",
-                        "chance": 0.7
+                        "chance": 0.70
                     },
                     {
                         "itemId": "Potion_Signature",
-                        "chance": 0.6
+                        "chance": 0.60
                     }
                 ]
             }
         },
         {
-            "_comment": "S14 - Skeleton_Sand_Assassin + Ranger + Trork_Guard + sand swarm",
+            "_comment": "S14 — Skeleton_Sand_Assassin + Skeleton_Sand_Ranger",
             "position": {
-                "x": 778.0,
+                "x": 1778.0,
                 "y": 67.0,
                 "z": -59.0
             },
@@ -1061,12 +988,6 @@
                     "wave": 2,
                     "type": "time",
                     "value": 10
-                },
-                {
-                    "wave": 3,
-                    "type": "kill",
-                    "value": 0.75,
-                    "timeout": 0.0
                 }
             ],
             "mobs": [
@@ -1087,24 +1008,6 @@
                     "wave": 2,
                     "minEssence": 28,
                     "maxEssence": 48
-                },
-                {
-                    "mobId": "Trork_Guard",
-                    "minCount": 2,
-                    "maxCount": 3,
-                    "spawnRate": 1.4,
-                    "wave": 3,
-                    "minEssence": 30,
-                    "maxEssence": 52
-                },
-                {
-                    "mobId": "Zombie_Sand",
-                    "minCount": 4,
-                    "maxCount": 6,
-                    "spawnRate": 0.7,
-                    "wave": 3,
-                    "minEssence": 18,
-                    "maxEssence": 30
                 }
             ],
             "lootChest": {
@@ -1115,7 +1018,7 @@
                     },
                     {
                         "itemId": "Bandage_Crude",
-                        "chance": 0.7
+                        "chance": 0.70
                     },
                     {
                         "itemId": "Potion_Stamina_Greater",
@@ -1133,9 +1036,9 @@
             }
         },
         {
-            "_comment": "S15 - Skeleton_Sand_Mage + Guard + Golem_Crystal_Thunder swarm",
+            "_comment": "S15 — Skeleton_Sand_Mage + Skeleton_Sand_Guard",
             "position": {
-                "x": 807.0,
+                "x": 1807.0,
                 "y": 67.0,
                 "z": -51.0
             },
@@ -1149,12 +1052,6 @@
                 },
                 {
                     "wave": 2,
-                    "type": "kill",
-                    "value": 0.75,
-                    "timeout": 0.0
-                },
-                {
-                    "wave": 3,
                     "type": "kill",
                     "value": 0.75,
                     "timeout": 0.0
@@ -1178,24 +1075,6 @@
                     "wave": 2,
                     "minEssence": 30,
                     "maxEssence": 52
-                },
-                {
-                    "mobId": "Golem_Crystal_Thunder",
-                    "minCount": 1,
-                    "maxCount": 1,
-                    "spawnRate": 3.0,
-                    "wave": 3,
-                    "minEssence": 62,
-                    "maxEssence": 105
-                },
-                {
-                    "mobId": "Skeleton_Sand",
-                    "minCount": 5,
-                    "maxCount": 6,
-                    "spawnRate": 0.8,
-                    "wave": 3,
-                    "minEssence": 20,
-                    "maxEssence": 34
                 }
             ],
             "lootChest": {
@@ -1206,7 +1085,7 @@
                     },
                     {
                         "itemId": "Bandage_Crude",
-                        "chance": 0.7
+                        "chance": 0.70
                     },
                     {
                         "itemId": "Potion_Stamina_Greater",
@@ -1224,9 +1103,9 @@
             }
         },
         {
-            "_comment": "S16 - Golem_Crystal_Sand + Skeleton_Sand_Assassin + Wraith (1)",
+            "_comment": "S16 — Golem_Crystal_Sand + Skeleton_Sand_Assassin, large radius",
             "position": {
-                "x": 787.0,
+                "x": 1787.0,
                 "y": 67.0,
                 "z": -110.0
             },
@@ -1241,12 +1120,6 @@
                 },
                 {
                     "wave": 2,
-                    "type": "kill",
-                    "value": 0.75,
-                    "timeout": 0.0
-                },
-                {
-                    "wave": 3,
                     "type": "kill",
                     "value": 0.75,
                     "timeout": 0.0
@@ -1270,22 +1143,13 @@
                     "wave": 2,
                     "minEssence": 60,
                     "maxEssence": 100
-                },
-                {
-                    "mobId": "Wraith",
-                    "minCount": 1,
-                    "maxCount": 1,
-                    "spawnRate": 2.5,
-                    "wave": 3,
-                    "minEssence": 45,
-                    "maxEssence": 75
                 }
             ],
             "lootChest": {
                 "items": [
                     {
                         "itemId": "Potion_Health_Large",
-                        "chance": 0.9
+                        "chance": 0.90
                     },
                     {
                         "itemId": "Bandage_Crude",
@@ -1293,7 +1157,7 @@
                     },
                     {
                         "itemId": "Potion_Stamina_Greater",
-                        "chance": 0.8
+                        "chance": 0.80
                     },
                     {
                         "itemId": "Food_Pie_Meat",
@@ -1301,15 +1165,15 @@
                     },
                     {
                         "itemId": "Potion_Signature_Greater",
-                        "chance": 0.6
+                        "chance": 0.60
                     }
                 ]
             }
         },
         {
-            "_comment": "S17 - Skeleton_Sand_Archmage + Guard + Trork_Mauler",
+            "_comment": "S17 — Skeleton_Sand_Archmage + Skeleton_Sand_Guard, large radius",
             "position": {
-                "x": 840.0,
+                "x": 1840.0,
                 "y": 70.0,
                 "z": -83.0
             },
@@ -1323,12 +1187,6 @@
                 },
                 {
                     "wave": 2,
-                    "type": "kill",
-                    "value": 0.75,
-                    "timeout": 0.0
-                },
-                {
-                    "wave": 3,
                     "type": "kill",
                     "value": 0.75,
                     "timeout": 0.0
@@ -1352,22 +1210,13 @@
                     "wave": 2,
                     "minEssence": 50,
                     "maxEssence": 85
-                },
-                {
-                    "mobId": "Trork_Mauler",
-                    "minCount": 2,
-                    "maxCount": 3,
-                    "spawnRate": 1.6,
-                    "wave": 3,
-                    "minEssence": 38,
-                    "maxEssence": 65
                 }
             ],
             "lootChest": {
                 "items": [
                     {
                         "itemId": "Potion_Health_Large",
-                        "chance": 0.9
+                        "chance": 0.90
                     },
                     {
                         "itemId": "Bandage_Crude",
@@ -1375,11 +1224,11 @@
                     },
                     {
                         "itemId": "Potion_Stamina_Greater",
-                        "chance": 0.8
+                        "chance": 0.80
                     },
                     {
                         "itemId": "Food_Pie_Meat",
-                        "chance": 0.8
+                        "chance": 0.80
                     },
                     {
                         "itemId": "Potion_Signature_Greater",
@@ -1389,9 +1238,9 @@
             }
         },
         {
-            "_comment": "S18 - Skeleton_Sand_Mage + Assassin + Archmage + Spawn_Void finisher",
+            "_comment": "S18 — Skeleton_Sand_Mage + Skeleton_Sand_Assassin gauntlet, large radius",
             "position": {
-                "x": 868.0,
+                "x": 1868.0,
                 "y": 70.0,
                 "z": -26.0
             },
@@ -1412,11 +1261,6 @@
                 },
                 {
                     "wave": 3,
-                    "type": "time",
-                    "value": 5
-                },
-                {
-                    "wave": 4,
                     "type": "time",
                     "value": 5
                 }
@@ -1448,22 +1292,13 @@
                     "wave": 3,
                     "minEssence": 52,
                     "maxEssence": 88
-                },
-                {
-                    "mobId": "Spawn_Void",
-                    "minCount": 1,
-                    "maxCount": 1,
-                    "spawnRate": 3.5,
-                    "wave": 4,
-                    "minEssence": 80,
-                    "maxEssence": 130
                 }
             ],
             "lootChest": {
                 "items": [
                     {
                         "itemId": "Potion_Health_Large",
-                        "chance": 0.9
+                        "chance": 0.90
                     },
                     {
                         "itemId": "Bandage_Crude",
@@ -1471,11 +1306,11 @@
                     },
                     {
                         "itemId": "Potion_Stamina_Greater",
-                        "chance": 0.8
+                        "chance": 0.80
                     },
                     {
                         "itemId": "Food_Pie_Meat",
-                        "chance": 0.8
+                        "chance": 0.80
                     },
                     {
                         "itemId": "Potion_Signature_Greater",
@@ -1485,9 +1320,9 @@
             }
         },
         {
-            "_comment": "S19 - Golem_Crystal_Sand + Thunder + Ghoul + sand swarm elite corridor",
+            "_comment": "S19 — Golem_Crystal_Sand + Skeleton_Sand_Guard elite corridor, large radius",
             "position": {
-                "x": 967.0,
+                "x": 1967.0,
                 "y": 69.0,
                 "z": -81.0
             },
@@ -1502,12 +1337,6 @@
                 },
                 {
                     "wave": 2,
-                    "type": "kill",
-                    "value": 0.75,
-                    "timeout": 0.0
-                },
-                {
-                    "wave": 3,
                     "type": "kill",
                     "value": 0.75,
                     "timeout": 0.0
@@ -1526,45 +1355,18 @@
                 {
                     "mobId": "Golem_Crystal_Sand",
                     "minCount": 1,
-                    "maxCount": 1,
+                    "maxCount": 3,
                     "spawnRate": 3.0,
                     "wave": 2,
                     "minEssence": 65,
                     "maxEssence": 110
-                },
-                {
-                    "mobId": "Golem_Crystal_Thunder",
-                    "minCount": 1,
-                    "maxCount": 1,
-                    "spawnRate": 3.0,
-                    "wave": 3,
-                    "minEssence": 65,
-                    "maxEssence": 110
-                },
-                {
-                    "mobId": "Skeleton_Sand",
-                    "minCount": 5,
-                    "maxCount": 6,
-                    "spawnRate": 0.7,
-                    "wave": 3,
-                    "minEssence": 20,
-                    "maxEssence": 32
-                },
-                {
-                    "mobId": "Ghoul",
-                    "minCount": 1,
-                    "maxCount": 2,
-                    "spawnRate": 2.0,
-                    "wave": 2,
-                    "minEssence": 42,
-                    "maxEssence": 70
                 }
             ],
             "lootChest": {
                 "items": [
                     {
                         "itemId": "Potion_Health_Large",
-                        "chance": 0.9
+                        "chance": 0.90
                     },
                     {
                         "itemId": "Bandage_Crude",
@@ -1576,19 +1378,19 @@
                     },
                     {
                         "itemId": "Food_Pie_Meat",
-                        "chance": 0.8
+                        "chance": 0.80
                     },
                     {
                         "itemId": "Potion_Signature_Greater",
-                        "chance": 0.7
+                        "chance": 0.70
                     }
                 ]
             }
         },
         {
-            "_comment": "S20 - Final corridor. Archmage + Assassin + Golem + Shadow_Knight + Spawn_Void + Wraith closer",
+            "_comment": "S20 — Final corridor. Skeleton_Sand_Archmage + Skeleton_Sand_Assassin + Golem_Crystal_Sand",
             "position": {
-                "x": 1033.0,
+                "x": 2033.0,
                 "y": 60.0,
                 "z": -82.0
             },
@@ -1611,12 +1413,6 @@
                     "wave": 3,
                     "type": "time",
                     "value": 12
-                },
-                {
-                    "wave": 4,
-                    "type": "kill",
-                    "value": 0.75,
-                    "timeout": 0.0
                 }
             ],
             "mobs": [
@@ -1655,24 +1451,6 @@
                     "wave": 3,
                     "minEssence": 80,
                     "maxEssence": 150
-                },
-                {
-                    "mobId": "Spawn_Void",
-                    "minCount": 1,
-                    "maxCount": 1,
-                    "spawnRate": 3.5,
-                    "wave": 3,
-                    "minEssence": 85,
-                    "maxEssence": 140
-                },
-                {
-                    "mobId": "Wraith",
-                    "minCount": 1,
-                    "maxCount": 1,
-                    "spawnRate": 2.5,
-                    "wave": 4,
-                    "minEssence": 55,
-                    "maxEssence": 95
                 }
             ],
             "lootChest": {
@@ -1683,11 +1461,11 @@
                     },
                     {
                         "itemId": "Bandage_Crude",
-                        "chance": 0.8
+                        "chance": 0.80
                     },
                     {
                         "itemId": "Potion_Stamina_Greater",
-                        "chance": 0.9
+                        "chance": 0.90
                     },
                     {
                         "itemId": "Food_Pie_Meat",
@@ -1703,9 +1481,9 @@
     ],
     "independentChests": [
         {
-            "_comment": "IC 1 - Opening, strong consumables carryover from L1 endgame",
+            "_comment": "IC 1 — Opening, strong consumables carryover from L1 endgame",
             "position": {
-                "x": -27.0,
+                "x": 973.0,
                 "y": 80.0,
                 "z": -16.0
             },
@@ -1717,7 +1495,7 @@
                 },
                 {
                     "itemId": "Bandage_Crude",
-                    "chance": 0.8
+                    "chance": 0.80
                 },
                 {
                     "itemId": "Food_Pie_Meat",
@@ -1730,9 +1508,9 @@
             ]
         },
         {
-            "_comment": "IC 2 - Early, pies + stamina",
+            "_comment": "IC 2 — Early, pies + stamina",
             "position": {
-                "x": 70.0,
+                "x": 1070.0,
                 "y": 80.0,
                 "z": -10.0
             },
@@ -1740,7 +1518,7 @@
             "items": [
                 {
                     "itemId": "Food_Pie_Apple",
-                    "chance": 0.8
+                    "chance": 0.80
                 },
                 {
                     "itemId": "Bandage_Crude",
@@ -1748,18 +1526,18 @@
                 },
                 {
                     "itemId": "Food_Salad_Caesar",
-                    "chance": 0.7
+                    "chance": 0.70
                 },
                 {
                     "itemId": "Potion_Stamina_Greater",
-                    "chance": 0.6
+                    "chance": 0.60
                 }
             ]
         },
         {
-            "_comment": "IC 3 - Early, health potions",
+            "_comment": "IC 3 — Early, health potions",
             "position": {
-                "x": 147.0,
+                "x": 1147.0,
                 "y": 80.0,
                 "z": -67.0
             },
@@ -1775,18 +1553,18 @@
                 },
                 {
                     "itemId": "Food_Pie_Meat",
-                    "chance": 0.7
+                    "chance": 0.70
                 },
                 {
                     "itemId": "Potion_Stamina_Greater",
-                    "chance": 0.6
+                    "chance": 0.60
                 }
             ]
         },
         {
-            "_comment": "IC 4 - Mid-early, pies + signature lesser",
+            "_comment": "IC 4 — Mid-early, pies + signature lesser",
             "position": {
-                "x": 212.0,
+                "x": 1212.0,
                 "y": 80.0,
                 "z": -40.0
             },
@@ -1794,7 +1572,7 @@
             "items": [
                 {
                     "itemId": "Food_Pie_Meat",
-                    "chance": 0.8
+                    "chance": 0.80
                 },
                 {
                     "itemId": "Bandage_Crude",
@@ -1802,18 +1580,18 @@
                 },
                 {
                     "itemId": "Potion_Health_Greater",
-                    "chance": 0.7
+                    "chance": 0.70
                 },
                 {
                     "itemId": "Potion_Signature_Small",
-                    "chance": 0.5
+                    "chance": 0.50
                 }
             ]
         },
         {
-            "_comment": "IC 5 - Mid-early, salads + stamina",
+            "_comment": "IC 5 — Mid-early, salads + stamina",
             "position": {
-                "x": 220.0,
+                "x": 1220.0,
                 "y": 80.0,
                 "z": 13.0
             },
@@ -1825,11 +1603,11 @@
                 },
                 {
                     "itemId": "Bandage_Crude",
-                    "chance": 0.7
+                    "chance": 0.70
                 },
                 {
                     "itemId": "Food_Pie_Apple",
-                    "chance": 0.7
+                    "chance": 0.70
                 },
                 {
                     "itemId": "Potion_Stamina_Greater",
@@ -1838,9 +1616,9 @@
             ]
         },
         {
-            "_comment": "IC 6 - Mid, pies + signature",
+            "_comment": "IC 6 — Mid, pies + signature",
             "position": {
-                "x": 270.0,
+                "x": 1270.0,
                 "y": 83.0,
                 "z": -81.0
             },
@@ -1848,11 +1626,11 @@
             "items": [
                 {
                     "itemId": "Food_Pie_Meat",
-                    "chance": 0.8
+                    "chance": 0.80
                 },
                 {
                     "itemId": "Bandage_Crude",
-                    "chance": 0.7
+                    "chance": 0.70
                 },
                 {
                     "itemId": "Potion_Health_Large",
@@ -1865,9 +1643,9 @@
             ]
         },
         {
-            "_comment": "IC 7 - Mid, large health + signature, large radius",
+            "_comment": "IC 7 — Mid, large health + signature, large radius",
             "position": {
-                "x": 357.0,
+                "x": 1357.0,
                 "y": 81.0,
                 "z": -76.0
             },
@@ -1875,7 +1653,7 @@
             "items": [
                 {
                     "itemId": "Food_Pie_Meat",
-                    "chance": 0.8
+                    "chance": 0.80
                 },
                 {
                     "itemId": "Bandage_Crude",
@@ -1883,7 +1661,7 @@
                 },
                 {
                     "itemId": "Potion_Health_Large",
-                    "chance": 0.7
+                    "chance": 0.70
                 },
                 {
                     "itemId": "Potion_Signature",
@@ -1892,9 +1670,9 @@
             ]
         },
         {
-            "_comment": "IC 8 - Mid, pies + signature",
+            "_comment": "IC 8 — Mid, pies + signature",
             "position": {
-                "x": 378.0,
+                "x": 1378.0,
                 "y": 84.0,
                 "z": -29.0
             },
@@ -1902,26 +1680,26 @@
             "items": [
                 {
                     "itemId": "Food_Pie_Apple",
-                    "chance": 0.8
+                    "chance": 0.80
                 },
                 {
                     "itemId": "Bandage_Crude",
-                    "chance": 0.7
+                    "chance": 0.70
                 },
                 {
                     "itemId": "Potion_Health_Large",
-                    "chance": 0.7
+                    "chance": 0.70
                 },
                 {
                     "itemId": "Potion_Signature",
-                    "chance": 0.6
+                    "chance": 0.60
                 }
             ]
         },
         {
-            "_comment": "IC 9 - Mid-late, large health + signature",
+            "_comment": "IC 9 — Mid-late, large health + signature",
             "position": {
-                "x": 448.0,
+                "x": 1448.0,
                 "y": 80.0,
                 "z": -72.0
             },
@@ -1929,26 +1707,26 @@
             "items": [
                 {
                     "itemId": "Food_Pie_Meat",
-                    "chance": 0.8
+                    "chance": 0.80
                 },
                 {
                     "itemId": "Bandage_Crude",
-                    "chance": 0.7
+                    "chance": 0.70
                 },
                 {
                     "itemId": "Potion_Health_Large",
-                    "chance": 0.7
+                    "chance": 0.70
                 },
                 {
                     "itemId": "Potion_Signature_Greater",
-                    "chance": 0.5
+                    "chance": 0.50
                 }
             ]
         },
         {
-            "_comment": "IC 10 - Pre-sand, last forest chest",
+            "_comment": "IC 10 — Pre-sand, last forest chest",
             "position": {
-                "x": 522.0,
+                "x": 1522.0,
                 "y": 75.0,
                 "z": -83.0
             },
@@ -1973,9 +1751,9 @@
             ]
         },
         {
-            "_comment": "IC 11 - Sand zone, large health + greater signature",
+            "_comment": "IC 11 — Sand zone, large health + greater signature",
             "position": {
-                "x": 603.0,
+                "x": 1603.0,
                 "y": 71.0,
                 "z": -108.0
             },
@@ -1991,18 +1769,18 @@
                 },
                 {
                     "itemId": "Potion_Health_Large",
-                    "chance": 0.8
+                    "chance": 0.80
                 },
                 {
                     "itemId": "Potion_Signature_Greater",
-                    "chance": 0.6
+                    "chance": 0.60
                 }
             ]
         },
         {
-            "_comment": "IC 12 - Post-arena recovery",
+            "_comment": "IC 12 — Post-arena recovery",
             "position": {
-                "x": 643.0,
+                "x": 1643.0,
                 "y": 70.0,
                 "z": -76.0
             },
@@ -2010,11 +1788,11 @@
             "items": [
                 {
                     "itemId": "Food_Pie_Meat",
-                    "chance": 0.9
+                    "chance": 0.90
                 },
                 {
                     "itemId": "Bandage_Crude",
-                    "chance": 0.8
+                    "chance": 0.80
                 },
                 {
                     "itemId": "Potion_Health_Large",
@@ -2027,9 +1805,9 @@
             ]
         },
         {
-            "_comment": "IC 13 - Deep sand, best potions",
+            "_comment": "IC 13 — Deep sand, best potions",
             "position": {
-                "x": 689.0,
+                "x": 1689.0,
                 "y": 70.0,
                 "z": -113.0
             },
@@ -2045,7 +1823,7 @@
                 },
                 {
                     "itemId": "Potion_Health_Large",
-                    "chance": 0.8
+                    "chance": 0.80
                 },
                 {
                     "itemId": "Potion_Signature_Greater",
@@ -2054,9 +1832,9 @@
             ]
         },
         {
-            "_comment": "IC 14 - Mid-endgame, signature greater",
+            "_comment": "IC 14 — Mid-endgame, signature greater",
             "position": {
-                "x": 731.0,
+                "x": 1731.0,
                 "y": 70.0,
                 "z": -75.0
             },
@@ -2072,18 +1850,18 @@
                 },
                 {
                     "itemId": "Potion_Health_Large",
-                    "chance": 0.8
+                    "chance": 0.80
                 },
                 {
                     "itemId": "Potion_Signature_Greater",
-                    "chance": 0.7
+                    "chance": 0.70
                 }
             ]
         },
         {
-            "_comment": "IC 15 - Late, best consumables",
+            "_comment": "IC 15 — Late, best consumables",
             "position": {
-                "x": 775.0,
+                "x": 1775.0,
                 "y": 68.0,
                 "z": -38.0
             },
@@ -2091,11 +1869,11 @@
             "items": [
                 {
                     "itemId": "Food_Pie_Meat",
-                    "chance": 0.9
+                    "chance": 0.90
                 },
                 {
                     "itemId": "Bandage_Crude",
-                    "chance": 0.8
+                    "chance": 0.80
                 },
                 {
                     "itemId": "Potion_Health_Large",
@@ -2103,14 +1881,14 @@
                 },
                 {
                     "itemId": "Potion_Signature_Greater",
-                    "chance": 0.7
+                    "chance": 0.70
                 }
             ]
         },
         {
-            "_comment": "IC 16 - Late, cliff path hidden",
+            "_comment": "IC 16 — Late, cliff path hidden",
             "position": {
-                "x": 816.0,
+                "x": 1816.0,
                 "y": 68.0,
                 "z": -110.0
             },
@@ -2118,11 +1896,11 @@
             "items": [
                 {
                     "itemId": "Food_Pie_Meat",
-                    "chance": 0.9
+                    "chance": 0.90
                 },
                 {
                     "itemId": "Bandage_Crude",
-                    "chance": 0.8
+                    "chance": 0.80
                 },
                 {
                     "itemId": "Potion_Health_Large",
@@ -2130,14 +1908,14 @@
                 },
                 {
                     "itemId": "Potion_Signature_Greater",
-                    "chance": 0.7
+                    "chance": 0.70
                 }
             ]
         },
         {
-            "_comment": "IC 17 - Elevated path reward",
+            "_comment": "IC 17 — Elevated path reward",
             "position": {
-                "x": 811.0,
+                "x": 1811.0,
                 "y": 79.0,
                 "z": -94.0
             },
@@ -2145,11 +1923,11 @@
             "items": [
                 {
                     "itemId": "Food_Pie_Meat",
-                    "chance": 0.9
+                    "chance": 0.90
                 },
                 {
                     "itemId": "Bandage_Crude",
-                    "chance": 0.8
+                    "chance": 0.80
                 },
                 {
                     "itemId": "Potion_Health_Large",
@@ -2162,9 +1940,9 @@
             ]
         },
         {
-            "_comment": "IC 18 - Endgame prep",
+            "_comment": "IC 18 — Endgame prep",
             "position": {
-                "x": 899.0,
+                "x": 1899.0,
                 "y": 70.0,
                 "z": -108.0
             },
@@ -2172,15 +1950,15 @@
             "items": [
                 {
                     "itemId": "Food_Pie_Meat",
-                    "chance": 0.9
+                    "chance": 0.90
                 },
                 {
                     "itemId": "Bandage_Crude",
-                    "chance": 0.8
+                    "chance": 0.80
                 },
                 {
                     "itemId": "Potion_Health_Large",
-                    "chance": 0.9
+                    "chance": 0.90
                 },
                 {
                     "itemId": "Potion_Signature_Greater",
@@ -2189,9 +1967,9 @@
             ]
         },
         {
-            "_comment": "IC 19 - Pre-final corridor",
+            "_comment": "IC 19 — Pre-final corridor",
             "position": {
-                "x": 974.0,
+                "x": 1974.0,
                 "y": 70.0,
                 "z": -55.0
             },
@@ -2207,18 +1985,18 @@
                 },
                 {
                     "itemId": "Potion_Health_Large",
-                    "chance": 0.9
+                    "chance": 0.90
                 },
                 {
                     "itemId": "Potion_Signature_Greater",
-                    "chance": 0.8
+                    "chance": 0.80
                 }
             ]
         },
         {
-            "_comment": "IC 20 - Final, best-of-best before finish",
+            "_comment": "IC 20 — Final, best-of-best before finish",
             "position": {
-                "x": 1015.0,
+                "x": 2015.0,
                 "y": 71.0,
                 "z": -57.0
             },

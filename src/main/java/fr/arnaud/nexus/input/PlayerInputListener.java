@@ -29,7 +29,7 @@ public final class PlayerInputListener {
 
         Player player = event.getPlayer();
         World world = player.getWorld();
-        if (world == null) return;
+        if (world == null || !isNexusWorld(world)) return;
 
         Entity targetEntity = event.getTargetEntity();
         Vector3i targetBlock = event.getTargetBlock();
@@ -68,6 +68,11 @@ public final class PlayerInputListener {
             targetBlock.getZ() + 0.5
         );
         return Nexus.get().getMobSpawnerManager().tryOpenChest(blockCenter, ref, store);
+    }
+
+    private static boolean isNexusWorld(World world) {
+        World nexusWorld = Nexus.get().getNexusWorldLoadSystem().getNexusWorld();
+        return nexusWorld != null && nexusWorld == world;
     }
 
     private static void resolveTarget(Ref<EntityStore> ref, Store<EntityStore> store,

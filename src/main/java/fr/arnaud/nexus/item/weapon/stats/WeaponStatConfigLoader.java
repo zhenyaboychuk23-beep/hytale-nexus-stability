@@ -45,7 +45,7 @@ public final class WeaponStatConfigLoader {
                 registry.registerCurves(qualityValue, curves);
             }
 
-            Nexus.get().getLogger().at(Level.SEVERE).log("Loaded " + qualities.size() + " weapon quality stats.");
+            Nexus.get().getLogger().at(Level.INFO).log("Loaded " + qualities.size() + " weapon quality stats.");
 
         } catch (Exception e) {
             Nexus.get().getLogger().at(Level.SEVERE).log("Failed to load weapon stats config", e);

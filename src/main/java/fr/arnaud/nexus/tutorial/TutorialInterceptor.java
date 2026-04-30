@@ -10,15 +10,46 @@ import com.hypixel.hytale.protocol.packets.interaction.SyncInteractionChains;
 import com.hypixel.hytale.protocol.packets.window.ClientOpenWindow;
 import com.hypixel.hytale.server.core.event.events.player.PlayerMouseButtonEvent;
 import com.hypixel.hytale.server.core.io.adapter.PacketAdapters;
+import com.hypixel.hytale.server.core.io.adapter.PacketFilter;
+import com.hypixel.hytale.server.core.io.handlers.game.GamePacketHandler;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import fr.arnaud.nexus.core.Nexus;
 
 public final class TutorialInterceptor {
 
+    private PacketFilter abilityFilter;
+    private PacketFilter inventoryFilter;
+
     public void register() {
-        PacketAdapters.registerInbound(this::interceptAbility2);
-        PacketAdapters.registerInbound(this::interceptInventoryOpen);
+        if (abilityFilter == null) {
+            abilityFilter = (packetHandler, packet) -> {
+                if (!(packetHandler instanceof GamePacketHandler gameHandler)) return false;
+                PlayerRef playerRef = gameHandler.getPlayerRef();
+                return playerRef != null && interceptAbility2(playerRef, packet);
+            };
+            PacketAdapters.registerInbound(abilityFilter);
+        }
+
+        if (inventoryFilter == null) {
+            inventoryFilter = (packetHandler, packet) -> {
+                if (!(packetHandler instanceof GamePacketHandler gameHandler)) return false;
+                PlayerRef playerRef = gameHandler.getPlayerRef();
+                return playerRef != null && interceptInventoryOpen(playerRef, packet);
+            };
+            PacketAdapters.registerInbound(inventoryFilter);
+        }
+    }
+
+    public void unregister() {
+        if (abilityFilter != null) {
+            PacketAdapters.deregisterInbound(abilityFilter);
+            abilityFilter = null;
+        }
+        if (inventoryFilter != null) {
+            PacketAdapters.deregisterInbound(inventoryFilter);
+            inventoryFilter = null;
+        }
     }
 
     private boolean interceptAbility2(PlayerRef playerRef, Packet packet) {

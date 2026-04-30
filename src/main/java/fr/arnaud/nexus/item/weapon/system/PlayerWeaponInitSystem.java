@@ -43,14 +43,23 @@ public final class PlayerWeaponInitSystem extends RefSystem<EntityStore> {
             return;
         }
 
+        BsonDocument meleeDocument = generateDefaultWeapon("Nexus_Melee_Sword_Default");
+        if (meleeDocument == null) return;
+
+        BsonDocument rangedDocument = generateDefaultWeapon("Nexus_Ranged_Staff_Default");
+
         PlayerWeaponStateComponent state = new PlayerWeaponStateComponent();
-        state.meleeDocument = generateDefaultWeapon("Nexus_Melee_Sword_Default");
-        state.rangedDocument = generateDefaultWeapon("Nexus_Ranged_Staff_Default");
+        state.meleeDocument = meleeDocument;
+        state.rangedDocument = rangedDocument;
         state.activeTag = WeaponTag.MELEE;
 
         cmd.run(s -> s.putComponent(ref, PlayerWeaponStateComponent.getComponentType(), state));
 
-        placeWeaponInSlot(ref, "Nexus_Melee_Sword_Default", state.meleeDocument, store);
+        placeWeaponInSlot(ref, "Nexus_Melee_Sword_Default", meleeDocument, store);
+        equipSystem.onWeaponEquipped(
+            ref,
+            new ItemStack("Nexus_Melee_Sword_Default", 1, meleeDocument),
+            store);
     }
 
     @Override
@@ -75,6 +84,10 @@ public final class PlayerWeaponInitSystem extends RefSystem<EntityStore> {
         String archetypeId = activeDoc.getString("archetype_id").getValue();
 
         placeWeaponInSlot(ref, archetypeId, activeDoc, store);
+        equipSystem.onWeaponEquipped(
+            ref,
+            new ItemStack(archetypeId, 1, activeDoc),
+            store);
     }
 
     private BsonDocument generateDefaultWeapon(String archetypeId) {
@@ -90,7 +103,7 @@ public final class PlayerWeaponInitSystem extends RefSystem<EntityStore> {
     ) {
         InventoryComponent.Hotbar hotbar = store.getComponent(
             ref, InventoryComponent.Hotbar.getComponentType());
-        if (hotbar == null) return;
+        if (hotbar == null || doc == null) return;
         hotbar.getInventory().setItemStackForSlot(
             (short) 0, new ItemStack(archetypeId, 1, doc));
         hotbar.markDirty();

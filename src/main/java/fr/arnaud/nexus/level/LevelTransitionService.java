@@ -1,15 +1,12 @@
 package fr.arnaud.nexus.level;
 
-import com.hypixel.hytale.builtin.instances.InstancesPlugin;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.RemoveReason;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.math.util.ChunkUtil;
-import com.hypixel.hytale.math.vector.Transform;
 import com.hypixel.hytale.math.vector.Vector3d;
 import com.hypixel.hytale.math.vector.Vector3f;
-import com.hypixel.hytale.protocol.packets.interface_.NotificationStyle;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.modules.entity.player.ChunkTracker;
 import com.hypixel.hytale.server.core.modules.entity.teleport.Teleport;
@@ -17,7 +14,6 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.EventTitleUtil;
-import com.hypixel.hytale.server.core.util.NotificationUtil;
 import fr.arnaud.nexus.camera.CameraPacketBuilder;
 import fr.arnaud.nexus.component.RunSessionComponent;
 import fr.arnaud.nexus.core.Nexus;
@@ -38,20 +34,19 @@ public final class LevelTransitionService {
         this.levelManager = levelManager;
     }
 
+    /**
+     * Called when the player enters the finish portal.
+     * Records the level split, then either loads the next level or fires {@link RunCompletedEvent}.
+     */
     public void onPortalEntered(@NonNullDecl Ref<EntityStore> playerRef,
                                 @NonNullDecl CommandBuffer<EntityStore> cmd,
-                                @NonNullDecl World currentWorld) {
+                                @NonNullDecl World world) {
         RunSessionComponent session = cmd.getComponent(playerRef, RunSessionComponent.getComponentType());
         if (session != null) {
             session.pauseSession();
             session.recordLevelSplit();
             cmd.run(s -> s.putComponent(playerRef, RunSessionComponent.getComponentType(), session));
         }
-
-        cmd.run(s -> {
-            LevelProgressComponent progress = new LevelProgressComponent();
-            cmd.putComponent(playerRef, LevelProgressComponent.getComponentType(), progress);
-        });
 
         @Nullable String nextLevelId = levelManager.getCurrentConfig().getNextLevelId();
 
@@ -60,53 +55,7 @@ public final class LevelTransitionService {
             return;
         }
 
-        currentWorld.execute(() -> {
-            var store = currentWorld.getEntityStore().getStore();
-            NotificationUtil.sendNotificationToWorld(
-                Message.translation("nexus.level.loading"),
-                null, null, null,
-                NotificationStyle.Default,
-                store
-            );
-        });
-        loadNextLevel(playerRef, currentWorld, nextLevelId);
-    }
-
-    private void loadNextLevel(Ref<EntityStore> playerRef,
-                               World currentWorld,
-                               String nextLevelId) {
-        NexusWorldLoadSystem worldLoadSystem = Nexus.get().getNexusWorldLoadSystem();
-
-        World preloaded = worldLoadSystem.takePreloadedWorld(nextLevelId);
-        CompletableFuture<World> nextWorldFuture = preloaded != null
-            ? CompletableFuture.completedFuture(preloaded)
-            : worldLoadSystem.spawnLevelWorld(nextLevelId, currentWorld);
-
-        nextWorldFuture.thenAccept(nextWorld -> {
-            if (nextWorld == null) return;
-
-            String levelId = nextWorld.getName().substring(
-                NexusWorldLoadSystem.LEVEL_WORLD_KEY_PREFIX.length());
-            LevelConfig nextConfig = LevelConfigLoader.loadAndParseLevelConfig(levelId);
-            if (nextConfig == null) return;
-
-            LevelConfig.Position spawn = nextConfig.getSpawnPoint();
-            Transform spawnTransform = new Transform(
-                new Vector3d(spawn.getX(), spawn.getY(), spawn.getZ()),
-                new Vector3f(0f, CameraPacketBuilder.ISO_YAW_RAD, 0f)
-            );
-
-            Nexus.get().getNexusWorldLoadSystem().activateLevelWorld(nextWorld, levelId);
-
-            currentWorld.execute(() ->
-                InstancesPlugin.teleportPlayerToLoadingInstance(
-                    playerRef,
-                    playerRef.getStore(),
-                    CompletableFuture.completedFuture(nextWorld),
-                    spawnTransform
-                )
-            );
-        });
+        loadNextLevel(playerRef, cmd, world, nextLevelId);
     }
 
     private void completeRun(@NonNullDecl Ref<EntityStore> playerRef,
@@ -124,7 +73,6 @@ public final class LevelTransitionService {
 
         LevelConfig nextConfig = levelManager.getCurrentConfig();
         LevelConfig.Position spawn = nextConfig.getSpawnPoint();
-        Vector3d spawnPos = new Vector3d(spawn.getX(), spawn.getY(), spawn.getZ());
 
         updateCheckpoint(playerRef, cmd, spawn);
 
@@ -136,10 +84,14 @@ public final class LevelTransitionService {
             }
         });
 
-        Teleport teleport = Teleport.createForPlayer(spawnPos,
-            new Vector3f(0f, CameraPacketBuilder.ISO_YAW_RAD, 0f));
-        cmd.run(s -> s.addComponent(playerRef, Teleport.getComponentType(), teleport));
+        cleanupPreviousLevelSpawners(world);
 
+        preloadLevelChunks(nextConfig, world).whenComplete((ignored, error) ->
+            world.execute(() -> finishLevelTransition(playerRef, world, nextConfig))
+        );
+    }
+
+    private void cleanupPreviousLevelSpawners(@NonNullDecl World world) {
         world.execute(() -> {
             Store<EntityStore> store = world.getEntityStore().getStore();
             store.forEachChunk(
@@ -152,11 +104,22 @@ public final class LevelTransitionService {
                 }
             );
         });
+    }
 
-        world.execute(() -> {
-            Nexus.get().getMobSpawnerManager().onLevelLoaded(world, nextConfig);
-            showLevelTitle(nextConfig, world);
-        });
+    private void finishLevelTransition(Ref<EntityStore> playerRef,
+                                       @NonNullDecl World world,
+                                       @NonNullDecl LevelConfig nextConfig) {
+        if (!playerRef.isValid()) return;
+
+        Store<EntityStore> store = world.getEntityStore().getStore();
+        LevelConfig.Position spawn = nextConfig.getSpawnPoint();
+        Vector3d spawnPos = new Vector3d(spawn.getX(), spawn.getY(), spawn.getZ());
+
+        store.addComponent(playerRef, Teleport.getComponentType(),
+            Teleport.createForPlayer(spawnPos, new Vector3f(0f, CameraPacketBuilder.ISO_YAW_RAD, 0f)));
+
+        Nexus.get().getMobSpawnerManager().onLevelLoaded(world, nextConfig);
+        showLevelTitle(nextConfig, world);
     }
 
     private void updateCheckpoint(Ref<EntityStore> playerRef,

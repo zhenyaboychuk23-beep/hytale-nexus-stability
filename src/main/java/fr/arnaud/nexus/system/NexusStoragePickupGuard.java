@@ -15,7 +15,9 @@ import com.hypixel.hytale.server.core.modules.entity.item.ItemComponent;
 import com.hypixel.hytale.server.core.modules.entity.item.PickupItemComponent;
 import com.hypixel.hytale.server.core.modules.entity.item.PreventPickup;
 import com.hypixel.hytale.server.core.modules.entity.system.PlayerSpatialSystem;
+import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
+import fr.arnaud.nexus.core.Nexus;
 import fr.arnaud.nexus.util.InventoryUtils;
 
 import javax.annotation.Nonnull;
@@ -75,6 +77,8 @@ public final class NexusStoragePickupGuard extends EntityTickingSystem<EntitySto
                      @Nonnull Store<EntityStore> store,
                      @Nonnull CommandBuffer<EntityStore> commandBuffer) {
 
+        if (!isNexusWorld(store)) return;
+
         Ref<EntityStore> itemRef = archetypeChunk.getReferenceTo(index);
         TransformComponent transform = archetypeChunk.getComponent(
             index, TransformComponent.getComponentType());
@@ -85,8 +89,11 @@ public final class NexusStoragePickupGuard extends EntityTickingSystem<EntitySto
         Vector3d itemPos = transform.getPosition();
         SpatialResource<Ref<EntityStore>, EntityStore> spatial =
             store.getResource(playerSpatialResource);
-        SpatialStructure<Ref<EntityStore>> structure = spatial.getSpatialStructure();
+        if (spatial == null || spatial.getSpatialStructure() == null) {
+            return;
+        }
 
+        SpatialStructure<Ref<EntityStore>> structure = spatial.getSpatialStructure();
         Ref<EntityStore> nearestPlayer = structure.closest(itemPos);
         if (nearestPlayer == null) {
             return;
@@ -105,4 +112,13 @@ public final class NexusStoragePickupGuard extends EntityTickingSystem<EntitySto
                 itemRef, PreventPickup.getComponentType()));
         }
     }
+
+
+    private boolean isNexusWorld(Store<EntityStore> store) {
+        if (store == null || store.getExternalData() == null) return false;
+        World currentWorld = store.getExternalData().getWorld();
+        World nexusWorld = Nexus.get().getNexusWorldLoadSystem().getNexusWorld();
+        return currentWorld != null && currentWorld == nexusWorld;
+    }
+
 }

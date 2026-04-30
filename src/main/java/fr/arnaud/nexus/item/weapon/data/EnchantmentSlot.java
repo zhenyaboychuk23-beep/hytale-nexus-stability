@@ -1,6 +1,6 @@
 package fr.arnaud.nexus.item.weapon.data;
 
-import org.jetbrains.annotations.Nullable;
+import javax.annotation.Nullable;
 
 public record EnchantmentSlot(
     int slotIndex,

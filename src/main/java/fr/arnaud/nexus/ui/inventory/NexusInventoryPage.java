@@ -33,8 +33,34 @@ public class NexusInventoryPage extends InteractiveCustomUIPage<NexusInventoryPa
     private volatile WeaponTag activeTab;
 
     private volatile java.util.concurrent.ScheduledFuture<?> coreWheelCloseTask = null;
-    private static final java.util.concurrent.ScheduledExecutorService WHEEL_SCHEDULER =
-        java.util.concurrent.Executors.newSingleThreadScheduledExecutor();
+    private static volatile java.util.concurrent.ScheduledExecutorService wheelScheduler =
+        createWheelScheduler();
+
+    private static java.util.concurrent.ScheduledExecutorService createWheelScheduler() {
+        return java.util.concurrent.Executors.newSingleThreadScheduledExecutor(r -> {
+            Thread thread = new Thread(r, "nexus-inventory-wheel");
+            thread.setDaemon(true);
+            return thread;
+        });
+    }
+
+    private static java.util.concurrent.ScheduledExecutorService wheelScheduler() {
+        java.util.concurrent.ScheduledExecutorService current = wheelScheduler;
+        if (current == null || current.isShutdown() || current.isTerminated()) {
+            synchronized (NexusInventoryPage.class) {
+                current = wheelScheduler;
+                if (current == null || current.isShutdown() || current.isTerminated()) {
+                    wheelScheduler = current = createWheelScheduler();
+                }
+            }
+        }
+        return current;
+    }
+
+    public static void shutdownScheduler() {
+        java.util.concurrent.ScheduledExecutorService current = wheelScheduler;
+        if (current != null) current.shutdownNow();
+    }
 
     public NexusInventoryPage(@Nonnull PlayerRef playerRef) {
         super(playerRef, CustomPageLifetime.CanDismiss, EventData.CODEC);
@@ -142,11 +168,11 @@ public class NexusInventoryPage extends InteractiveCustomUIPage<NexusInventoryPa
                 CoreWheelPage.handleHover(update, "Enter");
                 sendUpdate(update, null, false);
             } else {
-                coreWheelCloseTask = WHEEL_SCHEDULER.schedule(() -> {
+                coreWheelCloseTask = wheelScheduler().schedule(() -> world.execute(() -> {
                     UICommandBuilder update = new UICommandBuilder();
                     CoreWheelPage.handleHover(update, "Leave");
                     sendUpdate(update, null, false);
-                }, 200, java.util.concurrent.TimeUnit.MILLISECONDS);
+                }), 200, java.util.concurrent.TimeUnit.MILLISECONDS);
             }
             return;
         }
@@ -346,6 +372,8 @@ public class NexusInventoryPage extends InteractiveCustomUIPage<NexusInventoryPa
             weaponState.activeTag = targetTag;
             Nexus.get().getWeaponEquipSystem().onWeaponEquipped(ref, incomingStack, store);
         }
+
+        store.putComponent(ref, PlayerWeaponStateComponent.getComponentType(), weaponState);
     }
 
     private boolean isValidWeaponSelectionForEquip(@Nonnull Ref<EntityStore> ref,

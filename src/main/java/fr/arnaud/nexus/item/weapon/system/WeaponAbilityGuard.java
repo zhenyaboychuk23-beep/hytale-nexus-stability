@@ -5,13 +5,29 @@ import com.hypixel.hytale.protocol.Packet;
 import com.hypixel.hytale.protocol.packets.interaction.SyncInteractionChain;
 import com.hypixel.hytale.protocol.packets.interaction.SyncInteractionChains;
 import com.hypixel.hytale.server.core.io.adapter.PacketAdapters;
+import com.hypixel.hytale.server.core.io.adapter.PacketFilter;
+import com.hypixel.hytale.server.core.io.handlers.game.GamePacketHandler;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
 
 public final class WeaponAbilityGuard {
 
-    public WeaponAbilityGuard() {
-        PacketAdapters.registerInbound(this::interceptAbilityUse);
+    private PacketFilter registeredFilter;
+
+    public void register() {
+        if (registeredFilter != null) return;
+        registeredFilter = (packetHandler, packet) -> {
+            if (!(packetHandler instanceof GamePacketHandler gameHandler)) return false;
+            PlayerRef playerRef = gameHandler.getPlayerRef();
+            return playerRef != null && interceptAbilityUse(playerRef, packet);
+        };
+        PacketAdapters.registerInbound(registeredFilter);
+    }
+
+    public void unregister() {
+        if (registeredFilter == null) return;
+        PacketAdapters.deregisterInbound(registeredFilter);
+        registeredFilter = null;
     }
 
     private boolean interceptAbilityUse(

@@ -19,10 +19,10 @@ public final class EnchantFreezeAspect implements EnchantEffectHandler {
         EnchantmentDefinition def = EnchantmentRegistry.get().getDefinition(ENCHANT_ID);
         if (def == null) return;
 
-        EnchantmentStatDefinition stat = def.getEnchantmentStatById("StunDuration");
+        EnchantmentStatDefinition stat = def.getStat("StunDuration");
         if (stat == null) return;
 
-        float duration = (float) stat.getStatValueForLevel(enchantLevel);
+        float duration = (float) stat.getValue(enchantLevel);
         EnchantEffectUtil.applyEffect(event.target(), event.cmd(), "Freeze", duration);
     }
 }

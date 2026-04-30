@@ -14,7 +14,14 @@
     "Interactions": {
         "Primary": "Staff_Primary",
         "Secondary": "Staff_Primary",
-        "Ability2": {}
+        "Ability2": {
+            "Interactions": [
+                {
+                    "Type": "ChangeActiveSlot",
+                    "TargetSlot": 0
+                }
+            ]
+        }
     },
     "InteractionVars": {
         "Staff_Cast_Summon_Charged": {

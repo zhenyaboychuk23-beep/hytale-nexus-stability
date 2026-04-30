@@ -149,6 +149,10 @@ public final class WaveBarSystem extends EntityTickingSystem<EntityStore> {
 
     public void removePlayer(Player player) {
         Ref<EntityStore> ref = player.getReference();
-        if (ref != null) entries.remove(ref);
+        if (ref != null) removePlayer(ref);
+    }
+
+    public void removePlayer(Ref<EntityStore> ref) {
+        entries.remove(ref);
     }
 }

@@ -17,7 +17,6 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import fr.arnaud.nexus.camera.PlayerCameraSystem;
 import fr.arnaud.nexus.feature.movement.PlayerDashComponent;
 import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
-import org.jetbrains.annotations.NotNull;
 
 public final class PlayerLocomotionSystem extends EntityTickingSystem<EntityStore> {
 
@@ -37,7 +36,7 @@ public final class PlayerLocomotionSystem extends EntityTickingSystem<EntityStor
 
     @Override
     public void tick(float deltaSeconds, int index, ArchetypeChunk<EntityStore> chunk,
-                     @NotNull Store<EntityStore> store, @NotNull CommandBuffer<EntityStore> commandBuffer) {
+                     Store<EntityStore> store, CommandBuffer<EntityStore> commandBuffer) {
 
         Ref<EntityStore> ref = chunk.getReferenceTo(index);
         PlayerBodyStateComponent body = chunk.getComponent(index, PlayerBodyStateComponent.getComponentType());
@@ -72,11 +71,26 @@ public final class PlayerLocomotionSystem extends EntityTickingSystem<EntityStor
         });
     }
 
+    // --- Static API used by other systems ---
+
     public static boolean isIFrameActive(@NonNullDecl Ref<EntityStore> ref,
                                          @NonNullDecl Store<EntityStore> store) {
         PlayerDashComponent dash = store.getComponent(ref, PlayerDashComponent.getComponentType());
         return dash != null && dash.isIFrameActive();
     }
+
+    public static void openPerfectDodgeWindow(@NonNullDecl Ref<EntityStore> ref,
+                                              @NonNullDecl Store<EntityStore> store,
+                                              @NonNullDecl CommandBuffer<EntityStore> commandBuffer,
+                                              float durationSec) {
+        PlayerDashComponent dash = store.getComponent(ref, PlayerDashComponent.getComponentType());
+        if (dash != null) {
+            dash.openPerfectDodgeWindow(durationSec);
+            commandBuffer.run(s -> s.putComponent(ref, PlayerDashComponent.getComponentType(), dash));
+        }
+    }
+
+    // --- Helpers ---
 
     private static void applyDashVelocity(@NonNullDecl PlayerDashComponent dash,
                                           @NonNullDecl Velocity velocity) {

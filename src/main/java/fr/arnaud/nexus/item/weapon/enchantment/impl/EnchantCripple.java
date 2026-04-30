@@ -19,10 +19,10 @@ public final class EnchantCripple implements EnchantEffectHandler {
         EnchantmentDefinition def = EnchantmentRegistry.get().getDefinition(ENCHANT_ID);
         if (def == null) return;
 
-        EnchantmentStatDefinition stat = def.getEnchantmentStatById("CrippleDuration");
+        EnchantmentStatDefinition stat = def.getStat("CrippleDuration");
         if (stat == null) return;
 
-        float duration = (float) stat.getStatValueForLevel(enchantLevel);
+        float duration = (float) stat.getValue(enchantLevel);
         EnchantEffectUtil.applyEffect(event.target(), event.cmd(), "Slow", duration);
     }
 }
